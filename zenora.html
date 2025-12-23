@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENORA TOUCH DESIGN | الفخامة والإبداع الرقمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="sortcut icon" type="image/png" href="Screenshot 2025-12-23 3.54.09 PM.pn">
+    <style>
+        :root {
+            --primary-color: #8a2be2;
+            --secondary-color: #4b0082;
+            --accent-color: #ff6b6b;
+            --gold-color: #ffd700;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: var(--light-color);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+        
+        /* أنيميشن دخول الصفحة */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        /* شريط التنقل الفاخر */
+        .navbar {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 5px 30px rgba(138, 43, 226, 0.2);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            margin-right: 15px;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+        }
+        
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--gold-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+        
+        .logo-main::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+            bottom: -5px;
+            left: 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo-sub {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--gold-color);
+            margin-top: 5px;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 600;
+            margin: 0 12px;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0 !important;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--gold-color));
+            bottom: 0;
+            right: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::before {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold-color) !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            color: var(--gold-color) !important;
+        }
+        
+        .nav-link.active::before {
+            width: 100%;
+        }
+        
+        .cart-icon {
+            position: relative;
+            margin-right: 20px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+        
+        /* الهيدر الفاخر */
+        .hero {
+            background: radial-gradient(ellipse at center, rgba(75, 0, 130, 0.4) 0%, rgba(26, 26, 46, 0.8) 70%),
+                        url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 200px 0 150px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(138, 43, 226, 0.2) 0%,
+                rgba(75, 0, 130, 0.3) 50%,
+                rgba(26, 26, 46, 0.8) 100%);
+            animation: shimmer 20s infinite linear;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .hero-logo {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px 60px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+                        inset 0 0 50px rgba(255, 215, 0, 0.1);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .hero-logo-text {
+            color: white;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .hero-logo-main {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, var(--gold-color), white, var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .hero-logo-sub {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: var(--gold-color);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .hero-tagline {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 30px auto 40px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            animation: fadeInUp 1.5s ease 0.3s both;
+        }
+        
+        .btn-luxury {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 18px 45px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: var(--transition);
+            color: white;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+            animation: fadeInUp 1.8s ease 0.5s both;
+        }
+        
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-luxury:hover::before {
+            left: 100%;
+        }
+        
+        .btn-luxury:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.6);
+        }
+        
+        /* قسم معرض المنتجات الفاخر */
+        .products-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--gold-color), white);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+            animation: pulse 2s infinite;
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 40px auto 0;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        /* كروت المنتجات الفاخرة */
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            position: relative;
+            animation: fadeInUp 0.8s ease;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(255, 215, 0, 0.2);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--accent-color), #ff8e8e);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .product-img-container {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 30px;
+        }
+        
+        .product-category {
+            color: var(--gold-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+            line-height: 1.4;
+        }
+        
+        .product-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .price-container {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .current-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold-color);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .old-price {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: line-through;
+        }
+        
+        .btn-add-to-cart {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-add-to-cart:hover {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* قسم الخدمات الفاخرة */
+        .services-section {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .services-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+        }
+        
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--gold-color));
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--primary-color), var(--gold-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        
+        .service-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .service-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        
+        /* قسم طرق الدفع الفاخر */
+        .payment-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .payment-cards {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .payment-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            width: 220px;
+            height: 120px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: translateX(-100%);
+        }
+        
+        .payment-card:hover::before {
+            animation: shimmer 1.5s;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--gold-color);
+        }
+        
+        .payment-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, white, var(--gold-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+        }
+        
+        .logo-bm {
+            color: #00a859;
+        }
+        
+        .logo-rdp {
+            color: #e74c3c;
+        }
+        
+        /* قسم الإحصائيات */
+        .stats-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gold-color), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 1px;
+        }
+        
+        /* الفوتر الفاخر */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+        }
+        
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo-main {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--gold-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .footer-logo-sub {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            color: var(--gold-color);
+            margin-top: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-color);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .social-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* أنيميشن للعناصر عند الظهور */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* القسم المتجاوب */
+        @media (max-width: 768px) {
+            .hero-logo-main {
+                font-size: 2.8rem;
+            }
+            
+            .hero-logo-sub {
+                font-size: 1.5rem;
+                letter-spacing: 5px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .payment-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل الفاخر -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-text">
+                    <span class="logo-main">ZENORA</span>
+                    <span class="logo-sub">TOUCH DESIGN</span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon text-white"><i class="fas fa-bars"></i></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">الخدمات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#payment">الدفع</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">اتصل بنا</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <a href="#" class="cart-icon text-white fs-5 position-relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                    <a href="#products" class="btn btn-luxury">تسوق الآن</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيدر الفاخر -->
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-logo">
+                <div class="hero-logo-text">
+                    <div class="hero-logo-main">ZENORA</div>
+                    <div class="hero-logo-sub">TOUCH DESIGN</div>
+                </div>
+            </div>
+            
+            <p class="hero-tagline">وجهتك الفاخرة للمنتجات الرقمية وتصميم الجرافيك الاحترافي. نقدم حلولاً إبداعية تلهم أفكارك وتحولها إلى واقع ملموس بلمسة من الفخامة والتميز.</p>
+            <a href="#products" class="btn btn-luxury">استكشف العالَم الفاخر <i class="fas fa-arrow-left ms-2"></i></a>
+        </div>
+    </header>
+
+    <!-- قسم الإحصائيات -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" data-count="15">0</div>
+                        <div class="stat-label">منتج رقمي</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" data-count="5">0</div>
+                        <div class="stat-label">عميل سعيد</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" data-count="5">0</div>
+                        <div class="stat-label">مشروع تصميم</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" data-count="98">0</div>
+                        <div class="stat-label">رضا العملاء %</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات الفاخرة -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مجموعتنا الفاخرة</h2>
+                <p class="section-subtitle">اكتشف منتجاتنا الرقمية الحصرية المصممة بدقة عالية وبلمسة فنية استثنائية</p>
+            </div>
+            
+            <div class="row">
+                <!-- المنتج 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card animate-on-scroll">
+                        <div class="product-badge">الأكثر مبيعاً</div>
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1558655146-364adaf1fcc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="حزمة ويب فاخرة" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">قوالب ويب</span>
+                            <h3 class="product-title">حزمة ويب فاخرة</h3>
+                            <p class="product-description">10 قوالب ويب احترافية بتصميمات فريدة وسريعة الاستجابة</p>
+                            <div class="product-price">
+                                <div class="price-container">
+                                    <span class="current-price">85,000 د.ج</span>
+                                    <span class="old-price">120,000 د.ج</span>
+                                </div>
+                                <button class="btn-add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> إضافة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المنتج 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card animate-on-scroll">
+                        <div class="product-badge">تخفيض 40%</div>
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="مجموعة خطوط ذهبية" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">خطوط عربية</span>
+                            <h3 class="product-title">مجموعة خطوط ذهبية</h3>
+                            <p class="product-description">15 خط عربي فاخر بتصميمات حصرية للمشاريع الراقية</p>
+                            <div class="product-price">
+                                <div class="price-container">
+                                    <span class="current-price">45,000 د.ج</span>
+                                    <span class="old-price">75,000 د.ج</span>
+                                </div>
+                                <button class="btn-add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> إضافة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المنتج 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card animate-on-scroll">
+                        <div class="product-badge">جديد</div>
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="أيقونات ماسية" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">أيقونات</span>
+                            <h3 class="product-title">مجموعة أيقونات ماسية</h3>
+                            <p class="product-description">1000 أيقونة فاخرة بتصميم ثلاثي الأبعاد وبتنسيقات متعددة</p>
+                            <div class="product-price">
+                                <div class="price-container">
+                                    <span class="current-price">32,000 د.ج</span>
+                                </div>
+                                <button class="btn-add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> إضافة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المنتج 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card animate-on-scroll">
+                        <div class="product-badge">حصري</div>
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1561070791-4c9b95a9e2a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="حزمة صور فاخرة" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">صور عالية الجودة</span>
+                            <h3 class="product-title">حزمة صور فاخرة</h3>
+                            <p class="product-description">500 صورة بدقة 4K للاستخدام التجاري والفني الاحترافي</p>
+                            <div class="product-price">
+                                <div class="price-container">
+                                    <span class="current-price">68,000 د.ج</span>
+                                    <span class="old-price">95,000 د.ج</span>
+                                </div>
+                                <button class="btn-add-to-cart">
+                                    <i class="fas fa-shopping-cart"></i> إضافة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات الفاخرة -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خدماتنا الفاخرة</h2>
+                <p class="section-subtitle">نقدم خدمات تصميم استثنائية تلبي أعلى معايير الجودة والفخامة</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card animate-on-scroll">
+                        <div class="service-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="service-title">تصميم هوية فاخرة</h3>
+                        <p class="service-description">نصمم هويات بصرية فاخرة تعكس تميز علامتك التجارية وتترك انطباعاً لا يُنسى لدى عملائك.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card animate-on-scroll">
+                        <div class="service-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="service-title">تصميم UI/UX ماسي</h3>
+                        <p class="service-description">نصنع واجهات مستخدم فاخرة وسهلة الاستخدام تحسن تجربة المستخدم وتعزز تفاعله.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card animate-on-scroll">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="service-title">تصميم جرافيك راقي</h3>
+                        <p class="service-description">نقدم خدمات تصميم جرافيك فاخرة تشمل المواد التسويقية والبطاقات والبروشورات.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم طرق الدفع الفاخر -->
+    <section class="payment-section" id="payment">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">طرق الدفع الآمنة</h2>
+                <p class="section-subtitle">نوفر لكم طرق دفع آمنة وفاخرة لتسهيل عملية الشراء</p>
+            </div>
+            
+            <div class="payment-cards">
+                <div class="payment-card animate-on-scroll">
+                    <div class="payment-logo logo-bm">
+                        <i class="fas fa-mobile-alt me-2"></i> baridi mob
+                    </div>
+                </div>
+                
+                <div class="payment-card animate-on-scroll">
+                    <div class="payment-logo logo-rdp">
+                        <i class="fas fa-credit-card me-2"></i> redotpay
+                    </div>
+                </div>
+                
+                <div class="payment-card animate-on-scroll">
+                    <div class="payment-logo">
+                        <div style="text-align: center; line-height: 1.2;">
+                            <div style="font-size: 1.8rem; font-weight: 900;">ZENORA</div>
+                            <div style="font-size: 0.9rem; letter-spacing: 2px;">TOUCH DESIGN</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر الفاخر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <div class="footer-logo">
+                        <span class="footer-logo-main">ZENORA</span>
+                        <span class="footer-logo-sub">TOUCH DESIGN</span>
+                    </div>
+                    <p class="mt-4" style="color: rgba(255,255,255,0.8);">وجهتك الفاخرة للإبداع الرقمي والتصميم الجرافيكي. نقدم حلولاً إبداعية تلهم أفكارك وتحولها إلى واقع ملموس بلمسة من الفخامة والتميز.</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-5">
+                    <h4 class="mb-4" style="color: var(--gold-color); font-weight: 700;">روابط سريعة</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><a href="#home" class="text-decoration-none" style="color: rgba(255,255,255,0.7); transition: var(--transition);">الرئيسية</a></li>
+                        <li class="mb-3"><a href="#products" class="text-decoration-none" style="color: rgba(255,255,255,0.7); transition: var(--transition);">المنتجات</a></li>
+                        <li class="mb-3"><a href="#services" class="text-decoration-none" style="color: rgba(255,255,255,0.7); transition: var(--transition);">الخدمات</a></li>
+                        <li class="mb-3"><a href="#payment" class="text-decoration-none" style="color: rgba(255,255,255,0.7); transition: var(--transition);">طرق الدفع</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 mb-5">
+                    <h4 class="mb-4" style="color: var(--gold-color); font-weight: 700;">اتصل بنا</h4>
+                    <p class="mb-3"><i class="fas fa-envelope me-2" style="color: var(--gold-color);"></i> info@zenora-luxury.com</p>
+                    <p class="mb-3"><i class="fas fa-phone me-2" style="color: var(--gold-color);"></i> +213 555 123 456</p>
+                    <p class="mb-3"><i class="fas fa-map-marker-alt me-2" style="color: var(--gold-color);"></i> الجزائر العاصمة</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2024 ZENORA TOUCH DESIGN | تصميم وتطوير بلمسة فاخرة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // أنيميشن للعدادات
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        
+        // أنيميشن للظهور عند التمرير
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                    
+                    // تشغيل العداد إذا كان موجوداً
+                    const counter = element.querySelector('.stat-number');
+                    if (counter && !counter.classList.contains('animated')) {
+                        counter.classList.add('animated');
+                        animateCounter(counter);
+                    }
+                }
+            });
+        }
+        
+        // كود لجعل الروابط تعمل بسلاسة
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // إضافة تأثير عند التمرير لشريط التنقل
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 10px 30px rgba(138, 43, 226, 0.3)';
+            } else {
+                navbar.style.padding = '20px 0';
+                navbar.style.boxShadow = '0 5px 30px rgba(138, 43, 226, 0.2)';
+            }
+            
+            // تشغيل أنيميشن التمرير
+            animateOnScroll();
+        });
+        
+        // أنيميشن لإضافة المنتج إلى السلة
+        document.querySelectorAll('.btn-add-to-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // أنيميشن للزر
+                this.innerHTML = '<i class="fas fa-check"></i> تمت الإضافة';
+                this.style.background = 'linear-gradient(45deg, #00a859, #00d46a)';
+                
+                // تحديث عداد السلة
+                const cartCount = document.querySelector('.cart-count');
+                let count = parseInt(cartCount.textContent);
+                cartCount.textContent = count + 1;
+                
+                // إرجاع الزر بعد ثانيتين
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-shopping-cart"></i> إضافة';
+                    this.style.background = 'linear-gradient(45deg, var(--primary-color), var(--secondary-color))';
+                }, 2000);
+            });
+        });
+        
+        // تهيئة أنيميشن عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
